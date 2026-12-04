@@ -65,7 +65,7 @@
       "game": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
       "dur": 131,
       "note": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
-      "noteEn": "",
+      "noteEn": "twitch.tv: The first three minutes of the livestream were muted due to the music!\nTikTok: 2-hour live stream. The duration exceeded that of 97% of creators with similar performance.",
       "tw": {
         "views": 17,
         "avg": 2,
@@ -98,7 +98,9 @@
       },
       "gameEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to sushi",
       "gameAuto": true,
-      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
+      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
+      "noteAuto": true,
+      "noteSrc": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante."
     }
   ],
   "settings": {
@@ -107,5 +109,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-04T23:08:20.526Z"
+  "updated": "2026-12-04T23:08:22.118Z"
 }
