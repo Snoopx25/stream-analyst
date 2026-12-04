@@ -70,7 +70,7 @@ return h}
 function render(){if(!S){return}const a=$('#app');lang=owner?'pt':'en';document.documentElement.lang=lang;a.innerHTML=lang=='pt'?owner_():analyst()}
 function render(){if(!S)return;const a=$('#app');lang=owner?'pt':'en';document.documentElement.lang=lang;a.innerHTML=lang=='pt'?owner_():analyst();if(owner&&syncMsg&&$('#pend'))$('#pend').innerHTML='<br><b>'+esc(syncMsg)+'</b>'}
 let dirty=false;
-function persist(){S.updated=new Date().toISOString();dirty=true;try{localStorage.setItem('glacixel-dados',JSON.stringify(S))}catch(e){}chain=chain.then(push);render()}
+function persist(){S.updated=new Date().toISOString();dirty=true;try{localStorage.setItem('glacixel-dados',JSON.stringify(S));localStorage.setItem('glacixel-pend','1')}catch(e){}chain=chain.then(push);render()}
 function saveTok(e){try{if(e){e.preventDefault();localStorage.setItem(TK,new FormData(e.target).get('tok').trim());chain=chain.then(push)}else localStorage.removeItem(TK)}catch(x){}syncMsg='';render()}
 async function fetchRemote(){try{const r=await fetch(API+'?ref='+GH.b+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw'},cache:'no-store'});if(r.ok)return await r.json()}catch(e){}return (await fetch(GH.f+'?'+Date.now())).json()}
 async function push(){const t=tok();if(!t){syncMsg='⚠ Salvo só neste navegador. Conecte o GitHub em ⚙ Configurações gerais para publicar automático.';render();return}
@@ -79,7 +79,7 @@ try{const h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};con
 const body={message:'Atualiza dados das lives',content:btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2)))),branch:GH.b};if(sha)body.sha=sha;
 const r=await fetch(API,{method:'PUT',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify(body)});
 if(!r.ok)throw new Error(r.status==401||r.status==403||r.status==404?'token inválido ou sem permissão':'erro '+r.status);
-dirty=false;syncMsg='✔ Salvo e publicado: a página da analista já está atualizada.'}catch(e){syncMsg='⚠ Não consegui publicar ('+e.message+'). Seus dados estão salvos neste navegador.'}render()}
+dirty=false;try{localStorage.removeItem('glacixel-pend')}catch(e){}syncMsg='✔ Salvo e publicado: a página da analista já está atualizada.'}catch(e){syncMsg='⚠ Não consegui publicar ('+e.message+'). Seus dados estão salvos neste navegador.'}render()}
 function dl(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dados.json';a.click()}
 function alert_(m){const d=document.createElement('div');d.className='help';d.textContent=m;$('#app').prepend(d)}
 function saveLive(e){e.preventDefault();const f=new FormData(e.target),l={id:editing||Date.now(),date:f.get('date'),game:f.get('game').trim(),dur:(+f.get('h')||0)*60+(+f.get('m')||0),note:f.get('note').trim(),noteEn:f.get('noteEn').trim()};
@@ -89,7 +89,10 @@ function saveSet(e){e.preventDefault();const f=new FormData(e.target);for(const 
 function delLive(id){if(delId!=id){delId=id;render();return}S.lives=S.lives.filter(x=>x.id!=id);delId=null;persist()}
 async function refresh(){try{const r=await fetchRemote();if(JSON.stringify(r)!==JSON.stringify(S)){S=r;render()}}catch(e){}}
 (async()=>{try{let saved=null;if(owner){try{saved=JSON.parse(localStorage.getItem('glacixel-dados'))}catch(e){}}
-const remote=await fetchRemote();
-if(saved&&(saved.updated||'')>(remote.updated||'')){S=saved;dirty=true;render();if(tok())chain=chain.then(push)}else{S=remote;render()}
+const remote=await fetchRemote();let pend='';try{pend=localStorage.getItem('glacixel-pend')||''}catch(e){}
+const has=id=>remote.lives.some(r=>r.id==id),extra=saved&&saved.lives?saved.lives.filter(l=>!has(l.id)):[];
+if(owner&&saved&&pend){S=saved;dirty=true;render();chain=chain.then(push)}
+else if(owner&&extra.length){S={...remote,lives:[...remote.lives,...extra],settings:saved.settings||remote.settings,updated:new Date().toISOString()};dirty=true;try{localStorage.setItem('glacixel-dados',JSON.stringify(S));localStorage.setItem('glacixel-pend','1')}catch(e){}render();chain=chain.then(push)}
+else{S=remote;render();try{if(owner)localStorage.setItem('glacixel-dados',JSON.stringify(S))}catch(e){}}
 if(!owner){setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}}
 catch(e){$('#app').innerHTML='<p class="nr">Não foi possível carregar os dados. / Could not load data.</p>'}})();
