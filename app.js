@@ -35,12 +35,13 @@ function numsHTML(l,p){const o=plat(l,p);if(!o)return `<div class="nr">${TX[lang
 function stat(k,v,x=''){return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${x}</div>`}
 function totals(){const L=lives(),min=L.reduce((a,l)=>a+l.dur,0),goal=S.settings.twitchPayoutGoalUsd||50,pc=Math.min(100,usd()/goal*100);return{L,min,goal,pc}}
 function note(l){return lang=='en'?(l.noteEn||(l.note?l.note+' (PT original)':'')):l.note||''}
+const mt=l=>lang=='en'&&l.noteAuto&&l.noteEn?' <span class="nr">(machine-translated from Portuguese)</span>':''
 /* ---------- Analyst page ---------- */
 function analyst(){const T=totals(),en=lang=='en';let h=`<header><div><h1>Glacixel — Creator Analytics</h1><p>Last updated: ${esc(new Date(S.updated||Date.now()).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))}</p></div></header>
 <h2>Executive summary</h2><div class="grid">${stat('Total lives',T.L.length)}${stat('Hours on air',(T.min/60).toFixed(1)+' h')}${stat('Twitch followers',nf(S.settings.twitchFollowers))}${stat('TikTok views',nf(sum('tk','views')))}${stat('TikTok likes',nf(sum('tk','likes')))}${stat('Earnings vs. goal','US$ '+usd().toFixed(2)+' / '+T.goal,`<div class="bar"><i style="width:${T.pc}%"></i></div><div class="nr">TikTok: ¥${nf(S.settings.tiktokEarningsJpy)} (≈ at ¥${rate()}/US$)</div>`)}</div>`;
 for(const p of ['tw','tk','kk','yt']){h+=`<h2 style="color:${COL[p]}">${PF[p].n}</h2>${charts(p)}`}
 h+=`<h2>Live-by-live comparison</h2><div class="card tbl"><table><tr><th>Date</th><th>Game</th><th>Duration</th><th>Twitch avg / peak</th><th>TikTok views</th><th>TikTok comments</th><th>TikTok likes</th><th>Gifters</th></tr>${T.L.map(l=>{const t=plat(l,'tw'),k=plat(l,'tk'),n='<span class="nr">No numbers reported yet</span>';return `<tr><td>${fdate(l.date)}</td><td>${esc(l.game)}</td><td>${dur(l.dur)}</td><td>${t&&t.avg!=null?nf(t.avg)+' / '+nf(t.peak??0):n}</td>${k?['views','com','likes','gift'].map(x=>`<td>${k[x]!=null?nf(k[x]):'—'}</td>`).join(''):`<td colspan="4">${n}</td>`}</tr>`}).join('')}</table></div>`;
-h+=`<h2>Live notes</h2><div class="grid2">${T.L.map(l=>`<div class="card"><b>${fdate(l.date)} — ${esc(l.game)}</b><p>${esc(note(l))||'<span class="nr">—</span>'}</p></div>`).join('')}</div>`;
+h+=`<h2>Live notes</h2><div class="grid2">${T.L.map(l=>`<div class="card"><b>${fdate(l.date)} — ${esc(l.game)}</b><p>${esc(note(l))||'<span class="nr">—</span>'}${mt(l)}</p></div>`).join('')}</div>`;
 h+=`<h2>Insights</h2><div class="card"><ul class="ins">${insights(T).map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
 h+=`<h2>Analyst comments</h2><div class="card"><p>Have feedback or ideas? Send them by email — it opens your email app.</p><a class="btn" href="mailto:snoowjp25@gmail.com?subject=${encodeURIComponent('Analyst comment — Glacixel Live Panel')}">Send your comment by email</a><p class="big">snoowjp25@gmail.com</p></div>`;
 return h}
@@ -54,7 +55,7 @@ function formHTML(){const l=editing?S.lives.find(x=>x.id==editing):null,m=l?.dur
 return `<form class="card" id="lf" onsubmit="saveLive(event)"><h3>${l?'Editar live':'+ Registrar nova live'}</h3>
 <div class="f"><div><label>Data</label><input type="date" name="date" required value="${l?.date||new Date().toISOString().slice(0,10)}"></div><div style="grid-column:span 2"><label>Jogo</label><input name="game" required value="${esc(l?.game)}"></div><div><label>Horas</label><input type="number" min="0" name="h" value="${l?Math.floor(m/60):''}"></div><div><label>Minutos</label><input type="number" min="0" max="59" name="m" value="${l?m%60:''}"></div></div>
 ${Object.keys(PF).map(p=>`<details ${p=='tw'||p=='tk'||PF[p].f.some(f=>val(l,p,f[0])!=='')?'open':''}><summary style="color:${COL[p]}">${PF[p].n}</summary><div class="f">${PF[p].f.map(f=>`<div><label>${f[1]}</label><input type="number" min="0" name="${p}.${f[0]}" value="${val(l,p,f[0])}"></div>`).join('')}</div></details>`).join('')}
-<label>Observação (português)</label><textarea name="note" rows="3">${esc(l?.note)}</textarea><label>Observação em inglês (opcional — é o que a analista vê)</label><textarea name="noteEn" rows="3">${esc(l?.noteEn)}</textarea>
+<label>Observação (português)</label><textarea name="note" rows="3">${esc(l?.note)}</textarea><label>Observação em inglês (opcional: se deixar em branco, é traduzida automaticamente)</label><textarea name="noteEn" rows="3">${esc(l?.noteEn)}</textarea>
 <p class="nr">Deixe em branco o que você não tem: nada é inventado.</p><button class="btn">Salvar live</button> <button type="button" class="btn g" onclick="showForm=false;editing=null;render()">Cancelar</button></form>`}
 function owner_(){const T=totals();let h=`<header><div><h1>Glacixel — Meu Painel</h1><p>Só você vê esta tela. Tudo é salvo automaticamente.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="showForm=true;editing=null;render();scrollTo(0,0)">+ Registrar nova live</button><button class="btn" style="background:#fff;color:#2A1650" onclick="dl()">⬇ Baixar dados.json</button><button class="btn g" style="color:#fff" onclick="location.href='analista.html'">Ver página da analista (EN)</button></div></header>
 <div class="help"><b>Como funciona:</b> registre a live aqui: o painel salva e publica sozinho, e a página da analista (<code>analista.html</code>, sempre o mesmo link) se atualiza sozinha. <div id="pend"></div></div>`;
@@ -84,9 +85,15 @@ function dl(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/jso
 function alert_(m){const d=document.createElement('div');d.className='help';d.textContent=m;$('#app').prepend(d)}
 function saveLive(e){e.preventDefault();const f=new FormData(e.target),l={id:editing||Date.now(),date:f.get('date'),game:f.get('game').trim(),dur:(+f.get('h')||0)*60+(+f.get('m')||0),note:f.get('note').trim(),noteEn:f.get('noteEn').trim()};
 for(const p in PF){const o={};PF[p].f.forEach(([k])=>{const v=f.get(p+'.'+k);if(v!=='')o[k]=+v});if(Object.keys(o).length)l[p]=o}
-S.lives=editing?S.lives.map(x=>x.id==editing?l:x):[...S.lives,l];showForm=false;editing=null;persist()}
+const prev=editing?S.lives.find(x=>x.id==editing):null;if(prev&&prev.noteAuto&&l.noteEn===prev.noteEn){l.noteAuto=true;l.noteSrc=prev.noteSrc}
+S.lives=editing?S.lives.map(x=>x.id==editing?l:x):[...S.lives,l];showForm=false;editing=null;persist();ensureTr()}
 function saveSet(e){e.preventDefault();const f=new FormData(e.target);for(const k of ['twitchFollowers','tiktokEarningsJpy','twitchPayoutGoalUsd','jpyPerUsd'])S.settings[k]=+f.get(k)||0;showSet=false;persist()}
 function delLive(id){if(delId!=id){delId=id;render();return}S.lives=S.lives.filter(x=>x.id!=id);delId=null;persist()}
+let trBusy=false;
+async function tr1(c){try{const r=await fetch('https://api.mymemory.translated.net/get?langpair=pt|en&q='+encodeURIComponent(c));const j=await r.json();if(+j.responseStatus===200&&j.responseData&&j.responseData.translatedText)return j.responseData.translatedText}catch(e){}
+const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl=en&dt=t&q='+encodeURIComponent(c));const j=await r.json();return j[0].map(x=>x[0]).join('')}
+async function tr(text){const parts=text.match(/[^.!?\n]+[.!?]*\s*/g)||[text],ch=[];let cur='';for(const p of parts){if((cur+p).length>400&&cur){ch.push(cur);cur=p}else cur+=p}if(cur)ch.push(cur);const out=[];for(const c of ch)out.push((await tr1(c.trim())).trim());return out.join(' ')}
+async function ensureTr(){if(trBusy||!owner||!S)return;trBusy=true;try{for(const l of S.lives){if(l.note&&(!l.noteEn||(l.noteAuto&&l.noteSrc!==l.note))){syncMsg='🌐 Traduzindo observações para o inglês…';render();try{l.noteEn=await tr(l.note);l.noteAuto=true;l.noteSrc=l.note;persist()}catch(e){syncMsg='⚠ Não consegui traduzir agora. Salve a live de novo mais tarde, ou escreva a versão em inglês na mão.';render();break}}}}finally{trBusy=false}}
 async function refresh(){try{const r=await fetchRemote();if(JSON.stringify(r)!==JSON.stringify(S)){S=r;render()}}catch(e){}}
 (async()=>{try{let saved=null;if(owner){try{saved=JSON.parse(localStorage.getItem('glacixel-dados'))}catch(e){}}
 const remote=await fetchRemote();let pend='';try{pend=localStorage.getItem('glacixel-pend')||''}catch(e){}
@@ -94,5 +101,6 @@ const has=id=>remote.lives.some(r=>r.id==id),extra=saved&&saved.lives?saved.live
 if(owner&&saved&&pend){S=saved;dirty=true;render();chain=chain.then(push)}
 else if(owner&&extra.length){S={...remote,lives:[...remote.lives,...extra],settings:saved.settings||remote.settings,updated:new Date().toISOString()};dirty=true;try{localStorage.setItem('glacixel-dados',JSON.stringify(S));localStorage.setItem('glacixel-pend','1')}catch(e){}render();chain=chain.then(push)}
 else{S=remote;render();try{if(owner)localStorage.setItem('glacixel-dados',JSON.stringify(S))}catch(e){}}
+if(owner)ensureTr();
 if(!owner){setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}}
 catch(e){$('#app').innerHTML='<p class="nr">Não foi possível carregar os dados. / Could not load data.</p>'}})();
