@@ -1,0 +1,18 @@
+{
+  "lives": [
+    {"id":1,"date":"2026-11-29","dur":281,"game":"Rainbow Six Siege (em duo com um amigo)",
+     "note":"Primeira live da retomada, transmitida em todas as plataformas. Os presenteadores do TikTok geraram o primeiro rendimento do canal (¥11).",
+     "noteEn":"First live back after the break, streamed on all platforms. TikTok gifters generated the channel's first earnings (¥11).",
+     "tw":{"avg":2,"peak":7,"uniq":24,"chat":6,"fol":1,"subs":1},"tk":{"views":53,"com":40,"likes":840,"gift":2}},
+    {"id":2,"date":"2026-11-30","dur":104,"game":"Dave the Diver, Dia 1",
+     "note":"Durante a live, o TikTok suspendeu os presentes e restringiu a visibilidade por 10 minutos alegando \"conteúdo reproduzido\" (detecção automática). A duração superou 96% dos criadores de desempenho semelhante.",
+     "noteEn":"During the live, TikTok suspended gifts and restricted visibility for 10 minutes, citing \"reproduced content\" (automatic detection). Duration beat 96% of creators with similar performance.",
+     "tk":{"views":61,"com":0,"likes":0,"gift":0}},
+    {"id":3,"date":"2026-12-03","dur":120,"game":"Dave the Diver, parte 2",
+     "note":"Primeiro teste real do chat unificado das plataformas, que funcionou perfeitamente. Um apoiador conversou no chat a live toda. A duração superou 96% dos criadores de desempenho semelhante.",
+     "noteEn":"First real test of the unified multi-platform chat, which worked perfectly. One supporter chatted throughout the whole live. Duration beat 96% of creators with similar performance.",
+     "tk":{"views":61,"com":30,"likes":1200,"gift":1}}
+  ],
+  "settings":{"twitchFollowers":376,"tiktokEarningsJpy":11,"twitchPayoutGoalUsd":50,"jpyPerUsd":150},
+  "updated":"2026-12-05T00:00:00.000Z"
+}

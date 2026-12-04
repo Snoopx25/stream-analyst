@@ -1,0 +1,78 @@
+
+const PF={tw:{n:'Twitch',f:[['avg','Média de espectadores','Average viewers'],['peak','Pico','Peak viewers'],['uniq','Espectadores únicos','Unique viewers'],['chat','Pessoas no chat','Chatters'],['fol','Novos seguidores','New followers'],['subs','Novas inscrições (subs)','New subs']]},
+tk:{n:'TikTok',f:[['views','Visualizações','Views'],['com','Comentários','Comments'],['likes','Curtidas','Likes'],['gift','Presenteadores','Gifters']]},
+kk:{n:'Kick',f:[['avg','Média de espectadores','Average viewers'],['peak','Pico','Peak viewers'],['uniq','Espectadores únicos','Unique viewers'],['chat','Pessoas no chat','Chatters'],['fol','Novos seguidores','New followers']]},
+yt:{n:'YouTube',f:[['avg','Média de espectadores','Average viewers'],['peak','Pico','Peak viewers'],['views','Visualizações','Views'],['chat','Pessoas no chat','Chatters'],['fol','Novos inscritos','New subscribers']]}};
+const COL={tw:'#9146FF',tk:'#FE2C55',kk:'#1DB954',yt:'#E62117'};
+const TX={pt:{nr:'sem números reportados ainda',lives:'Lives',time:'Tempo no ar',fol:'Seguidores na Twitch',earn:'Rendimentos vs. meta',lg:'pt-BR'},
+en:{nr:'No numbers reported yet',lives:'Lives',time:'Time on air',fol:'Twitch followers',earn:'Earnings vs. goal',lg:'en-US'}};
+let S=null,lang='pt',owner=(window.MODE=='owner'),editing=null,delId=null,showForm=false,showSet=false,theme=null;
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n).toLocaleString(TX[lang].lg);
+const dur=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+const fdate=d=>{const[y,m,dd]=d.split('-');return lang=='pt'?`${dd}/${m}/${y}`:new Date(+y,m-1,+dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const idx=l=>lang=='pt'?1:2;
+function rate(){return S.settings.jpyPerUsd||150}
+function usd(){return S.settings.tiktokEarningsJpy/rate()}
+function lives(){return [...S.lives].sort((a,b)=>a.date<b.date?-1:1)}
+function plat(l,p){const o=l[p];return o&&Object.keys(o).length?o:null}
+function sum(p,k){return lives().reduce((a,l)=>a+(plat(l,p)?.[k]||0),0)}
+function chart(title,labels,series){const W=600,H=190,pl=36,pb=26,n=labels.length;const mx=Math.max(1,...series.flatMap(s=>s.v.map(x=>x||0)));
+let g='',gw=(W-pl)/n,bw=Math.min(40,gw*.8/series.length);
+for(let t=0;t<=2;t++){const y=10+(H-pb-10)*(1-t/2);g+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#8884" /><text x="2" y="${y+4}">${nf(Math.round(mx*t/2))}</text>`}
+labels.forEach((lb,i)=>{const cx=pl+gw*i+gw/2;g+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`;
+series.forEach((s,j)=>{const v=s.v[i];if(v==null)return;const h=(H-pb-10)*v/mx,x=cx-bw*series.length/2+j*bw;g+=`<rect x="${x}" y="${H-pb-h}" width="${bw-2}" height="${Math.max(h,1)}" rx="3" fill="${s.c}"/><text x="${x+bw/2-1}" y="${H-pb-h-3}" text-anchor="middle">${nf(v)}</text>`})});
+return `<div class="card"><h3>${esc(title)}</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">${g}</svg><div class="leg">${series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div></div>`}
+function charts(p){const L=lives().filter(l=>plat(l,p));if(!L.length)return `<p class="nr">${TX[lang].nr}</p>`;const lb=L.map(l=>fdate(l.date).replace(/, \d{4}$/,'').replace(/\/\d{4}$/,'')),f=PF[p].f,c=COL[p];
+const g=(k,i)=>{const j=f.find(x=>x[0]==k);return {n:j[idx()],v:L.map(l=>plat(l,p)[k]??null),c:i}};
+if(p=='tk')return `<div class="grid2">${chart(lang=='pt'?'Visualizações':'Views',lb,[g('views',c)])}${chart(lang=='pt'?'Comentários e curtidas':'Comments & likes',lb,[g('com','#FF8FA7'),g('likes',c)])}</div>`;
+if(p=='yt'||p=='kk'||p=='tw')return `<div class="grid2">${chart(lang=='pt'?'Média e pico de espectadores':'Average & peak viewers',lb,[g('avg','#B79CFF'),g('peak',c)])}</div>`}
+function numsHTML(l,p){const o=plat(l,p);if(!o)return `<div class="nr">${TX[lang].nr}</div>`;return `<div class="nums">${PF[p].f.filter(f=>o[f[0]]!=null).map(f=>`<span>${f[idx()]}: <b>${nf(o[f[0]])}</b></span>`).join('')}</div>`}
+function stat(k,v,x=''){return `<div class="card"><div class="k">${k}</div><div class="v">${v}</div>${x}</div>`}
+function totals(){const L=lives(),min=L.reduce((a,l)=>a+l.dur,0),goal=S.settings.twitchPayoutGoalUsd||50,pc=Math.min(100,usd()/goal*100);return{L,min,goal,pc}}
+function note(l){return lang=='en'?(l.noteEn||(l.note?l.note+' (PT original)':'')):l.note||''}
+/* ---------- Analyst page ---------- */
+function analyst(){const T=totals(),en=lang=='en';let h=`<header><div><h1>Glacixel — Creator Analytics</h1><p>Last updated: ${esc(new Date(S.updated||Date.now()).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))}</p></div></header>
+<h2>Executive summary</h2><div class="grid">${stat('Total lives',T.L.length)}${stat('Hours on air',(T.min/60).toFixed(1)+' h')}${stat('Twitch followers',nf(S.settings.twitchFollowers))}${stat('TikTok views',nf(sum('tk','views')))}${stat('TikTok likes',nf(sum('tk','likes')))}${stat('Earnings vs. goal','US$ '+usd().toFixed(2)+' / '+T.goal,`<div class="bar"><i style="width:${T.pc}%"></i></div><div class="nr">TikTok: ¥${nf(S.settings.tiktokEarningsJpy)} (≈ at ¥${rate()}/US$)</div>`)}</div>`;
+for(const p of ['tw','tk','kk','yt']){h+=`<h2 style="color:${COL[p]}">${PF[p].n}</h2>${charts(p)}`}
+h+=`<h2>Live-by-live comparison</h2><div class="card tbl"><table><tr><th>Date</th><th>Game</th><th>Duration</th><th>Twitch avg / peak</th><th>TikTok views</th><th>TikTok comments</th><th>TikTok likes</th><th>Gifters</th></tr>${T.L.map(l=>{const t=plat(l,'tw'),k=plat(l,'tk'),n='<span class="nr">No numbers reported yet</span>';return `<tr><td>${fdate(l.date)}</td><td>${esc(l.game)}</td><td>${dur(l.dur)}</td><td>${t&&t.avg!=null?nf(t.avg)+' / '+nf(t.peak??0):n}</td>${k?['views','com','likes','gift'].map(x=>`<td>${k[x]!=null?nf(k[x]):'—'}</td>`).join(''):`<td colspan="4">${n}</td>`}</tr>`}).join('')}</table></div>`;
+h+=`<h2>Live notes</h2><div class="grid2">${T.L.map(l=>`<div class="card"><b>${fdate(l.date)} — ${esc(l.game)}</b><p>${esc(note(l))||'<span class="nr">—</span>'}</p></div>`).join('')}</div>`;
+h+=`<h2>Insights</h2><div class="card"><ul class="ins">${insights(T).map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+h+=`<h2>Analyst comments</h2><div class="card"><p>Have feedback or ideas? Send them by email — it opens your email app.</p><a class="btn" href="mailto:snoowjp25@gmail.com?subject=${encodeURIComponent('Analyst comment — Glacixel Live Panel')}">Send your comment by email</a><p class="big">snoowjp25@gmail.com</p></div>`;
+return h}
+function insights(T){const o=[],tk=T.L.filter(l=>plat(l,'tk')&&plat(l,'tk').likes!=null);
+if(tk.length){const b=tk.reduce((a,l)=>plat(l,'tk').likes>plat(a,'tk').likes?l:a);const t=plat(b,'tk');o.push(`<b>Best TikTok engagement:</b> ${esc(b.game)} (${fdate(b.date)}) — ${nf(t.likes)} likes and ${nf(t.com||0)} comments on ${nf(t.views||0)} views.`)}
+const tv=T.L.filter(l=>plat(l,'tw')?.avg!=null);o.push(tv.length?`<b>Twitch data:</b> only ${tv.length} of ${T.L.length} lives have Twitch numbers; best average is ${nf(Math.max(...tv.map(l=>plat(l,'tw').avg)))} viewers with a peak of ${nf(Math.max(...tv.map(l=>plat(l,'tw').peak||0)))}. Logging Twitch stats on every live would make the trend readable.`:`<b>Twitch data:</b> no Twitch numbers reported yet — logging them on every live would unlock trend analysis.`);
+o.push(`<b>Payout progress:</b> estimated US$ ${usd().toFixed(2)} of US$ ${T.goal} (${T.pc.toFixed(1)}%), ${T.L.length} lives and ${(T.min/60).toFixed(1)} h on air so far.`);return o}
+/* ---------- Owner page ---------- */
+const val=(l,p,k)=>l?.[p]?.[k]??'';
+function formHTML(){const l=editing?S.lives.find(x=>x.id==editing):null,m=l?.dur||0;
+return `<form class="card" id="lf" onsubmit="saveLive(event)"><h3>${l?'Editar live':'+ Registrar nova live'}</h3>
+<div class="f"><div><label>Data</label><input type="date" name="date" required value="${l?.date||new Date().toISOString().slice(0,10)}"></div><div style="grid-column:span 2"><label>Jogo</label><input name="game" required value="${esc(l?.game)}"></div><div><label>Horas</label><input type="number" min="0" name="h" value="${l?Math.floor(m/60):''}"></div><div><label>Minutos</label><input type="number" min="0" max="59" name="m" value="${l?m%60:''}"></div></div>
+${Object.keys(PF).map(p=>`<details ${p=='tw'||p=='tk'||PF[p].f.some(f=>val(l,p,f[0])!=='')?'open':''}><summary style="color:${COL[p]}">${PF[p].n}</summary><div class="f">${PF[p].f.map(f=>`<div><label>${f[1]}</label><input type="number" min="0" name="${p}.${f[0]}" value="${val(l,p,f[0])}"></div>`).join('')}</div></details>`).join('')}
+<label>Observação (português)</label><textarea name="note" rows="3">${esc(l?.note)}</textarea><label>Observação em inglês (opcional — é o que a analista vê)</label><textarea name="noteEn" rows="3">${esc(l?.noteEn)}</textarea>
+<p class="nr">Deixe em branco o que você não tem: nada é inventado.</p><button class="btn">Salvar live</button> <button type="button" class="btn g" onclick="showForm=false;editing=null;render()">Cancelar</button></form>`}
+function owner_(){const T=totals();let h=`<header><div><h1>Glacixel — Meu Painel</h1><p>Só você vê esta tela. Tudo é salvo automaticamente.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="showForm=true;editing=null;render();scrollTo(0,0)">+ Registrar nova live</button><button class="btn" style="background:#fff;color:#2A1650" onclick="dl()">⬇ Baixar dados.json</button><button class="btn g" style="color:#fff" onclick="location.href='analista.html'">Ver página da analista (EN)</button></div></header>
+<div class="help"><b>Como funciona:</b> registre a live aqui (fica salvo neste navegador). Depois clique em <b>⬇ Baixar dados.json</b>, troque o arquivo <code>dados.json</code> no GitHub e faça o commit: a página da analista (<code>analista.html</code>) passa a mostrar os novos dados.<div id="pend"></div></div>`;
+if(showForm)h+=formHTML();
+h+=`<div class="grid">${stat('Lives',T.L.length)}${stat('Tempo no ar',dur(T.min))}${stat('Seguidores na Twitch',nf(S.settings.twitchFollowers))}${stat('Rendimentos vs. meta','US$ '+usd().toFixed(2)+' / '+T.goal,`<div class="bar"><i style="width:${T.pc}%"></i></div><div class="nr">TikTok: ¥${nf(S.settings.tiktokEarningsJpy)}</div>`)}</div>
+<p><button class="btn g s" onclick="showSet=!showSet;render()">⚙ Configurações gerais</button></p>`;
+if(showSet)h+=`<form class="card" onsubmit="saveSet(event)"><div class="f"><div><label>Seguidores atuais da Twitch</label><input type="number" min="0" name="twitchFollowers" value="${S.settings.twitchFollowers}"></div><div><label>Ganhos do TikTok (¥)</label><input type="number" min="0" name="tiktokEarningsJpy" value="${S.settings.tiktokEarningsJpy}"></div><div><label>Meta de pagamento Twitch (US$)</label><input type="number" min="1" name="twitchPayoutGoalUsd" value="${S.settings.twitchPayoutGoalUsd}"></div><div><label>Câmbio: ¥ por US$ (aproximado, ajuste)</label><input type="number" min="1" name="jpyPerUsd" value="${rate()}"></div></div><p><button class="btn">Salvar configurações</button></p></form>`;
+h+=`<h2>Crescimento live a live</h2>`+(T.L.length?`<h3 style="color:${COL.tk}">TikTok</h3>${charts('tk')}<h3 style="color:${COL.tw};margin-top:14px">Twitch</h3>${charts('tw')}`:'<p class="nr">Cadastre a primeira live.</p>');
+h+=`<h2>Ficha de cada live</h2><div class="grid2">${[...T.L].reverse().map(l=>`<div class="card"><b>${fdate(l.date)} — ${esc(l.game)}</b> <span class="nr">(${dur(l.dur)})</span>${Object.keys(PF).map(p=>`<div class="pl ${p}"><b>${PF[p].n}</b>${numsHTML(l,p)}</div>`).join('')}${l.note?`<p style="font-size:.9rem">📝 ${esc(l.note)}</p>`:''}<button class="btn g s" onclick="editing=${l.id};showForm=true;render();scrollTo(0,0)">Editar</button> <button class="btn ${delId==l.id?'r':'g'} s" onclick="delLive(${l.id})">${delId==l.id?'Clique de novo para apagar':'Apagar'}</button></div>`).join('')}</div>`;
+return h}
+/* ---------- plumbing ---------- */
+function render(){if(!S){return}const a=$('#app');lang=owner?'pt':'en';document.documentElement.lang=lang;a.innerHTML=lang=='pt'?owner_():analyst()}
+function render(){if(!S)return;const a=$('#app');lang=owner?'pt':'en';document.documentElement.lang=lang;a.innerHTML=lang=='pt'?owner_():analyst();if(owner&&dirty)$('#pend').innerHTML='<br><b style="color:#D93A55">Há alterações ainda não publicadas — baixe o dados.json e suba no GitHub.</b>'}
+let dirty=false;
+function persist(){S.updated=new Date().toISOString();dirty=true;try{localStorage.setItem('glacixel-dados',JSON.stringify(S))}catch(e){}render()}
+function dl(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dados.json';a.click()}
+function alert_(m){const d=document.createElement('div');d.className='help';d.textContent=m;$('#app').prepend(d)}
+function saveLive(e){e.preventDefault();const f=new FormData(e.target),l={id:editing||Date.now(),date:f.get('date'),game:f.get('game').trim(),dur:(+f.get('h')||0)*60+(+f.get('m')||0),note:f.get('note').trim(),noteEn:f.get('noteEn').trim()};
+for(const p in PF){const o={};PF[p].f.forEach(([k])=>{const v=f.get(p+'.'+k);if(v!=='')o[k]=+v});if(Object.keys(o).length)l[p]=o}
+S.lives=editing?S.lives.map(x=>x.id==editing?l:x):[...S.lives,l];showForm=false;editing=null;persist()}
+function saveSet(e){e.preventDefault();const f=new FormData(e.target);for(const k of ['twitchFollowers','tiktokEarningsJpy','twitchPayoutGoalUsd','jpyPerUsd'])S.settings[k]=+f.get(k)||0;showSet=false;persist()}
+function delLive(id){if(delId!=id){delId=id;render();return}S.lives=S.lives.filter(x=>x.id!=id);delId=null;persist()}
+(async()=>{try{let saved=null;if(owner){try{saved=JSON.parse(localStorage.getItem('glacixel-dados'))}catch(e){}}
+const r=await fetch('dados.json?'+Date.now());const remote=await r.json();
+if(saved&&(saved.updated||'')>(remote.updated||'')){S=saved;dirty=true}else S=remote;render()}catch(e){$('#app').innerHTML='<p class="nr">Não foi possível carregar dados.json. Abra pelo GitHub Pages (ou um servidor local), não direto do arquivo.</p>'}})();
