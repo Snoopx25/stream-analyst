@@ -37,7 +37,10 @@
         "com": 0,
         "likes": 0,
         "gift": 0
-      }
+      },
+      "gameEn": "Dave the Diver, Day 1",
+      "gameAuto": true,
+      "gameSrc": "Dave the Diver, Dia 1"
     },
     {
       "id": 3,
@@ -51,7 +54,10 @@
         "com": 30,
         "likes": 1200,
         "gift": 1
-      }
+      },
+      "gameEn": "Dave the Diver, Part 2",
+      "gameAuto": true,
+      "gameSrc": "Dave the Diver, parte 2"
     },
     {
       "id": 1796420866362,
@@ -89,7 +95,10 @@
         "views": 0,
         "chat": 0,
         "fol": 0
-      }
+      },
+      "gameEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to sushi",
+      "gameAuto": true,
+      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
     }
   ],
   "settings": {
@@ -98,5 +107,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-04T23:05:06.166Z"
+  "updated": "2026-12-04T23:05:08.595Z"
 }
