@@ -58,6 +58,7 @@
       "note": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
       "noteEn": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante",
       "tw": {
+        "views": 17,
         "avg": 2,
         "peak": 4,
         "uniq": 7,
@@ -72,6 +73,7 @@
         "gift": 1
       },
       "kk": {
+        "views": 21,
         "avg": 18,
         "peak": 3,
         "uniq": 1,
@@ -93,5 +95,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-04T22:26:55.090Z"
+  "updated": "2026-12-04T22:32:40.207Z"
 }
