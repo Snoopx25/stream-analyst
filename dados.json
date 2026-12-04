@@ -20,7 +20,10 @@
         "com": 40,
         "likes": 840,
         "gift": 2
-      }
+      },
+      "gameEn": "Rainbow Six Siege (in duo with a friend)",
+      "gameAuto": true,
+      "gameSrc": "Rainbow Six Siege (em duo com um amigo)"
     },
     {
       "id": 2,
@@ -95,5 +98,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-04T22:32:40.207Z"
+  "updated": "2026-12-04T23:05:06.166Z"
 }
