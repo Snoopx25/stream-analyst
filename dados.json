@@ -3,11 +3,12 @@
     {
       "id": 1,
       "date": "2026-11-29",
-      "dur": 281,
       "game": "Rainbow Six Siege (em duo com um amigo)",
+      "dur": 281,
       "note": "Primeira live da retomada, transmitida em todas as plataformas. Os presenteadores do TikTok geraram o primeiro rendimento do canal (¥11).",
       "noteEn": "First live back after the break, streamed on all platforms. TikTok gifters generated the channel's first earnings (¥11).",
       "tw": {
+        "views": 38,
         "avg": 2,
         "peak": 7,
         "uniq": 24,
@@ -20,6 +21,17 @@
         "com": 40,
         "likes": 840,
         "gift": 2
+      },
+      "kk": {
+        "views": 14,
+        "avg": 1,
+        "peak": 1,
+        "uniq": 1,
+        "chat": 0,
+        "fol": 0
+      },
+      "yt": {
+        "views": 5
       },
       "gameEn": "Rainbow Six Siege (in duo with a friend)",
       "gameAuto": true,
@@ -109,5 +121,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-04T23:08:22.118Z"
+  "updated": "2026-12-05T11:48:28.006Z"
 }
