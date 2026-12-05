@@ -76,18 +76,41 @@
       "gameSrc": "Dave the Diver, Dia 1"
     },
     {
-      "id": 3,
+      "game": "Dave the Diver, parte 2",
       "date": "2026-12-03",
       "dur": 120,
-      "game": "Dave the Diver, parte 2",
       "note": "Primeiro teste real do chat unificado das plataformas, que funcionou perfeitamente. Um apoiador conversou no chat a live toda. A duração superou 96% dos criadores de desempenho semelhante.",
       "noteEn": "First real test of the unified multi-platform chat, which worked perfectly. One supporter chatted throughout the whole live. Duration beat 96% of creators with similar performance.",
+      "tw": {
+        "views": 6,
+        "avg": 0,
+        "peak": 4,
+        "uniq": 4,
+        "chat": 3,
+        "fol": 0
+      },
       "tk": {
         "views": 61,
         "com": 30,
         "likes": 1200,
         "gift": 1
       },
+      "kk": {
+        "views": 14,
+        "avg": 1,
+        "peak": 0,
+        "uniq": 1,
+        "chat": 0,
+        "fol": 0
+      },
+      "yt": {
+        "avg": 1,
+        "peak": 0,
+        "views": 15,
+        "chat": 0,
+        "fol": 0
+      },
+      "id": 3,
       "gameEn": "Dave the Diver, Part 2",
       "gameAuto": true,
       "gameSrc": "Dave the Diver, parte 2"
@@ -142,5 +165,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-05T11:50:06.656Z"
+  "updated": "2026-12-05T12:41:35.636Z"
 }
