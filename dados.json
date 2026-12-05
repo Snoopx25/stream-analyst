@@ -116,9 +116,8 @@
       "gameSrc": "Dave the Diver, parte 2"
     },
     {
-      "id": 1796420866362,
-      "date": "2026-12-04",
       "game": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
+      "date": "2026-12-04",
       "dur": 131,
       "note": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
       "noteEn": "twitch.tv: The first three minutes of the livestream were muted due to the music!\nTikTok: 2-hour live stream. The duration exceeded that of 97% of creators with similar performance.",
@@ -146,17 +145,18 @@
         "fol": 0
       },
       "yt": {
-        "avg": 0,
+        "avg": 1,
         "peak": 0,
-        "views": 0,
+        "views": 11,
         "chat": 0,
         "fol": 0
       },
+      "id": 1796420866362,
+      "noteAuto": true,
+      "noteSrc": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
       "gameEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to sushi",
       "gameAuto": true,
-      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
-      "noteAuto": true,
-      "noteSrc": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante."
+      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
     }
   ],
   "settings": {
@@ -165,5 +165,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-05T12:41:35.636Z"
+  "updated": "2026-12-05T12:42:21.767Z"
 }
