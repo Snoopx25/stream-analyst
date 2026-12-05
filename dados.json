@@ -40,15 +40,36 @@
     {
       "id": 2,
       "date": "2026-11-30",
-      "dur": 104,
       "game": "Dave the Diver, Dia 1",
+      "dur": 104,
       "note": "Durante a live, o TikTok suspendeu os presentes e restringiu a visibilidade por 10 minutos alegando \"conteúdo reproduzido\" (detecção automática). A duração superou 96% dos criadores de desempenho semelhante.",
       "noteEn": "During the live, TikTok suspended gifts and restricted visibility for 10 minutes, citing \"reproduced content\" (automatic detection). Duration beat 96% of creators with similar performance.",
+      "tw": {
+        "views": 10,
+        "avg": 1,
+        "peak": 1,
+        "uniq": 0,
+        "chat": 0,
+        "fol": 0,
+        "subs": 0
+      },
       "tk": {
         "views": 61,
         "com": 0,
         "likes": 0,
         "gift": 0
+      },
+      "kk": {
+        "views": 19,
+        "avg": 1,
+        "peak": 1,
+        "uniq": 1,
+        "chat": 0,
+        "fol": 0
+      },
+      "yt": {
+        "avg": 0,
+        "views": 10
       },
       "gameEn": "Dave the Diver, Day 1",
       "gameAuto": true,
@@ -121,5 +142,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-05T11:48:28.006Z"
+  "updated": "2026-12-05T11:50:06.656Z"
 }
