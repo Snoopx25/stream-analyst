@@ -163,7 +163,7 @@
       "date": "2026-12-06",
       "dur": 210,
       "note": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada.",
-      "noteEn": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada.",
+      "noteEn": "Live stream in two parts: paused for ~10 min in the middle to help out at home with a delivery that arrived, and then resumed until the end. Average of 4 viewers on Twitch — the highest since resuming.",
       "tw": {
         "views": 14,
         "avg": 4,
@@ -197,7 +197,9 @@
       "id": 1796533727801,
       "gameEn": "FISHING FOR TODAY'S MENU! 🐟🍣 Dave the Diver — Part 4",
       "gameAuto": true,
-      "gameSrc": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4"
+      "gameSrc": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4",
+      "noteAuto": true,
+      "noteSrc": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada."
     }
   ],
   "settings": {
@@ -206,5 +208,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-06T11:38:33.219Z"
+  "updated": "2026-12-06T11:38:35.118Z"
 }
