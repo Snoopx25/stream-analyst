@@ -162,8 +162,8 @@
       "game": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4",
       "date": "2026-12-06",
       "dur": 210,
-      "note": "",
-      "noteEn": "",
+      "note": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada.",
+      "noteEn": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada.",
       "tw": {
         "views": 14,
         "avg": 4,
@@ -174,8 +174,9 @@
         "subs": 0
       },
       "tk": {
+        "views": 25,
         "com": 6,
-        "likes": 380,
+        "likes": 382,
         "gift": 0
       },
       "kk": {
@@ -183,6 +184,13 @@
         "avg": 2,
         "peak": 1,
         "uniq": 1,
+        "chat": 0,
+        "fol": 0
+      },
+      "yt": {
+        "avg": 1,
+        "peak": 0,
+        "views": 0,
         "chat": 0,
         "fol": 0
       },
@@ -198,5 +206,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-06T05:08:49.378Z"
+  "updated": "2026-12-06T11:38:33.219Z"
 }
