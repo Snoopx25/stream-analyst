@@ -157,6 +157,36 @@
       "gameEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to sushi",
       "gameAuto": true,
       "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
+    },
+    {
+      "game": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4",
+      "date": "2026-12-06",
+      "dur": 210,
+      "note": "",
+      "noteEn": "",
+      "tw": {
+        "views": 14,
+        "avg": 4,
+        "peak": 6,
+        "uniq": 5,
+        "chat": 2,
+        "fol": 0,
+        "subs": 0
+      },
+      "tk": {
+        "com": 6,
+        "likes": 380,
+        "gift": 0
+      },
+      "kk": {
+        "views": 2,
+        "avg": 2,
+        "peak": 1,
+        "uniq": 1,
+        "chat": 0,
+        "fol": 0
+      },
+      "id": 1796533727801
     }
   ],
   "settings": {
@@ -165,5 +195,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-05T12:42:21.767Z"
+  "updated": "2026-12-06T05:08:47.802Z"
 }
