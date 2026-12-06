@@ -186,7 +186,10 @@
         "chat": 0,
         "fol": 0
       },
-      "id": 1796533727801
+      "id": 1796533727801,
+      "gameEn": "FISHING FOR TODAY'S MENU! 🐟🍣 Dave the Diver — Part 4",
+      "gameAuto": true,
+      "gameSrc": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4"
     }
   ],
   "settings": {
@@ -195,5 +198,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-06T05:08:47.802Z"
+  "updated": "2026-12-06T05:08:49.378Z"
 }
