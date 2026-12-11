@@ -208,7 +208,7 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-11T13:48:29.731Z",
+  "updated": "2026-12-11T13:48:30.692Z",
   "pauses": [
     {
       "id": 1796990020157,
@@ -257,7 +257,9 @@
         0,
         1
       ],
-      "msg": "depressão me atacando, isso incluir ansidade e outros sintomas!"
+      "msg": "depressão me atacando, isso incluir ansidade e outros sintomas!",
+      "msgEn": "Depression is attacking me, and that includes anxiety and other symptoms!",
+      "msgSrc": "depressão me atacando, isso incluir ansidade e outros sintomas!"
     }
   ]
 }
