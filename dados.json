@@ -208,5 +208,18 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-11T11:52:32.043Z"
+  "updated": "2026-12-11T12:08:10.378Z",
+  "pauses": [
+    {
+      "id": 1796990020157,
+      "date": "2026-12-11",
+      "lvl": "cat",
+      "c": [
+        0,
+        1,
+        2
+      ],
+      "msg": "depressão me pegou de supresa, e fui fraco e não tive forçcas o sufuciente para efrentra-lo!"
+    }
+  ]
 }
