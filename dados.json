@@ -208,7 +208,7 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-11T12:08:10.378Z",
+  "updated": "2026-12-11T12:08:11.925Z",
   "pauses": [
     {
       "id": 1796990020157,
@@ -219,7 +219,9 @@
         1,
         2
       ],
-      "msg": "depressão me pegou de supresa, e fui fraco e não tive forçcas o sufuciente para efrentra-lo!"
+      "msg": "depressão me pegou de supresa, e fui fraco e não tive forçcas o sufuciente para efrentra-lo!",
+      "msgEn": "Depression took me by surprise, and I was weak and didn't have enough strength to face it!",
+      "msgSrc": "depressão me pegou de supresa, e fui fraco e não tive forçcas o sufuciente para efrentra-lo!"
     }
   ]
 }
