@@ -200,6 +200,45 @@
       "gameSrc": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4",
       "noteAuto": true,
       "noteSrc": "Live em duas partes: pausou ~10 min no meio pra ajudar em casa com uma entrega que chegou, e voltou até o fim. Média de 4 espectadores na Twitch — a maior da retomada."
+    },
+    {
+      "id": 1797062228769,
+      "date": "2026-12-12",
+      "game": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura",
+      "dur": 100,
+      "note": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
+      "noteAuto": true,
+      "noteEn": "live stream of ~1h30m due to an extra strong migraine",
+      "noteSrc": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
+      "tw": {
+        "views": 2,
+        "avg": 1,
+        "peak": 2,
+        "uniq": 2,
+        "chat": 0,
+        "fol": 0,
+        "subs": 0
+      },
+      "tk": {
+        "views": 27,
+        "com": 3,
+        "likes": 483,
+        "gift": 0
+      },
+      "kk": {
+        "avg": 2,
+        "chat": 0,
+        "fol": 0
+      },
+      "yt": {
+        "views": 11,
+        "peak": 4,
+        "chat": 33,
+        "fol": 0
+      },
+      "gameEn": "EXILED IN THE AREA! 🔥 Path of Exile 2 — first adventure",
+      "gameAuto": true,
+      "gameSrc": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura"
     }
   ],
   "settings": {
@@ -208,7 +247,7 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-11T13:49:03.324Z",
+  "updated": "2026-12-12T07:57:08.769Z",
   "pauses": [
     {
       "id": 1796990020157,
