@@ -122,7 +122,10 @@
       "id": 3,
       "gameEn": "Dave the Diver, Part 2",
       "gameAuto": true,
-      "gameSrc": "Dave the Diver, parte 2"
+      "gameSrc": "Dave the Diver, parte 2",
+      "titleEn": "Dave the Diver, Part 2",
+      "titleAuto": true,
+      "titleSrc": "Dave the Diver, parte 2"
     },
     {
       "game": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
@@ -255,5 +258,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:44:05.378Z"
+  "updated": "2026-12-20T12:44:06.339Z"
 }
