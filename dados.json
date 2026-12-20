@@ -169,7 +169,10 @@
       "noteSrc": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
       "gameEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to sushi",
       "gameAuto": true,
-      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
+      "gameSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
+      "titleEn": "BEATING DAVE! 🐟🍣 Day 3 — From the seabed to the sushi bar",
+      "titleAuto": true,
+      "titleSrc": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi"
     },
     {
       "game": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4",
@@ -259,5 +262,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:44:30.655Z"
+  "updated": "2026-12-20T12:44:31.586Z"
 }
