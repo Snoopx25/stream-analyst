@@ -128,7 +128,8 @@
       "titleSrc": "Dave the Diver, parte 2"
     },
     {
-      "game": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
+      "title": "ZERANDO O DAVE! 🐟🍣 Dia 3 — do fundo do mar pro sushi",
+      "game": "Dave the Diver",
       "date": "2026-12-04",
       "dur": 131,
       "note": "twitch.tv: Os três primeiro minutos da live streaming, foi mutada por conta da música!\nTikTok: 2h live streaming, A duração ultrapassou 97% dos criadores com desempenho semelhante.",
@@ -258,5 +259,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:44:06.339Z"
+  "updated": "2026-12-20T12:44:30.655Z"
 }
