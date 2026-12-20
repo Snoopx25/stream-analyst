@@ -258,7 +258,10 @@
       "noteSrc": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
       "gameEn": "EXILED IN THE AREA! 🔥 Path of Exile 2 — first adventure",
       "gameAuto": true,
-      "gameSrc": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura"
+      "gameSrc": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura",
+      "titleEn": "EXILE IN THE AREA! 🔥 Path of Exile 2 — first adventure",
+      "titleAuto": true,
+      "titleSrc": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura"
     }
   ],
   "settings": {
@@ -267,5 +270,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:45:26.194Z"
+  "updated": "2026-12-20T12:45:26.987Z"
 }
