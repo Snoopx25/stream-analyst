@@ -221,14 +221,12 @@
       "titleSrc": "PESCANDO O CARDÁPIO DE HOJE! 🐟🍣 Dave the Diver — parte 4"
     },
     {
-      "id": 1797062228769,
+      "title": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura",
+      "game": "Path of Exile 2",
       "date": "2026-12-12",
-      "game": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura",
       "dur": 100,
       "note": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
-      "noteAuto": true,
       "noteEn": "live stream of ~1h30m due to an extra strong migraine",
-      "noteSrc": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
       "tw": {
         "views": 2,
         "avg": 1,
@@ -250,11 +248,14 @@
         "fol": 0
       },
       "yt": {
-        "views": 11,
         "peak": 4,
+        "views": 11,
         "chat": 33,
         "fol": 0
       },
+      "id": 1797062228769,
+      "noteAuto": true,
+      "noteSrc": "live streaming de 1h30m +/- por conta da enxaqueca extra forte",
       "gameEn": "EXILED IN THE AREA! 🔥 Path of Exile 2 — first adventure",
       "gameAuto": true,
       "gameSrc": "EXILADO NA ÁREA! 🔥 Path of Exile 2 — primeira aventura"
@@ -266,5 +267,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:44:52.499Z"
+  "updated": "2026-12-20T12:45:26.194Z"
 }
