@@ -36,7 +36,10 @@
       "id": 1,
       "gameEn": "Rainbow Six Siege (in duo with a friend)",
       "gameAuto": true,
-      "gameSrc": "Rainbow Six Siege (em duo com um amigo)"
+      "gameSrc": "Rainbow Six Siege (em duo com um amigo)",
+      "titleEn": "Rainbow Six Siege (in duo with a friend)",
+      "titleAuto": true,
+      "titleSrc": "Rainbow Six Siege (em duo com um amigo)"
     },
     {
       "id": 2,
@@ -247,5 +250,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:42:26.054Z"
+  "updated": "2026-12-20T12:42:27.665Z"
 }
