@@ -84,7 +84,8 @@
       "titleSrc": "Dave the Diver parte 1"
     },
     {
-      "game": "Dave the Diver, parte 2",
+      "title": "Dave the Diver, parte 2",
+      "game": "Dave the Diver",
       "date": "2026-12-03",
       "dur": 120,
       "note": "Primeiro teste real do chat unificado das plataformas, que funcionou perfeitamente. Um apoiador conversou no chat a live toda. A duração superou 96% dos criadores de desempenho semelhante.",
@@ -254,5 +255,5 @@
     "twitchPayoutGoalUsd": 50,
     "jpyPerUsd": 150
   },
-  "updated": "2026-12-20T12:43:30.325Z"
+  "updated": "2026-12-20T12:44:05.378Z"
 }
